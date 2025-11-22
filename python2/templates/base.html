@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{% block title %}Gym System{% endblock %}</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <script src="https://kit.fontawesome.com/a2e0a4b51b.js" crossorigin="anonymous"></script>
+  <style>
+
+    /* Form input styling for better visibility */
+.form-control, .form-select {
+    background-color: #222222 !important; /* Dark background for input fields */
+    color: #ffffff !important; /* White text color */
+    border-color: #00BFFF !important; /* Deep Sky Blue border */
+}
+
+/* Placeholder text styling */
+.form-control::placeholder, .form-select::placeholder {
+    color: #d3d3d3 !important; /* Light grey placeholder text */
+}
+
+/* Focused state for form inputs */
+.form-control:focus, .form-select:focus {
+    background-color: rgba(0, 191, 255, 0.1) !important;
+    box-shadow: 0 0 0 0.25rem rgba(0, 191, 255, 0.4) !important;
+    border-color: #00BFFF !important;
+}
+/* FIX for dropdown text visibility */
+.form-select {
+    background-color: #222222 !important;
+    color: #ffffff !important;
+    border-color: #00BFFF !important;
+}
+
+/* Fix inside the dropdown menu */
+.form-select option {
+    background-color: #111111 !important;
+    color: #ffffff !important;
+}
+
+/* Hover/selected option */
+.form-select option:checked,
+.form-select option:hover {
+    background-color: #00BFFF !important;
+    color: #000000 !important;  /* black text for contrast */
+}
+/* Highlight the page title - All Gym Members */
+h1, h2 {
+    color: #00BFFF; /* Deep Sky Blue for visibility */
+    font-size: 2.5rem; /* Make the text larger */
+    font-weight: bold; /* Make the text bold */
+    text-shadow: 0 0 8px rgba(0, 191, 255, 0.7); /* Add a glowing blue effect */
+    letter-spacing: 2px; /* Add spacing between letters */
+    text-transform: uppercase; /* Capitalize the text */
+}
+
+/* Optional: Add hover effect to make the title interactive */
+h1:hover, h2:hover {
+    color: #0099CC; /* Slightly darker blue when hovered */
+    text-shadow: 0 0 15px rgba(0, 191, 255, 1); /* Glowing effect on hover */
+}
+
+    /* ---------------------------------------------------- */
+    /* NEW UNIQUE STYLE: Minimalist Dark / Deep Sky Blue (Clean Theme) */
+    /* ---------------------------------------------------- */
+    :root {
+        --sky-blue: #00BFFF; /* Deep Sky Blue - Clean Color */
+        --dark-bg: #111111;
+        --text-color: #e0e0e0;
+    }
+    
+    body {
+      background: var(--dark-bg);
+      font-family: 'Consolas', monospace; /* Code font for unique look */
+      color: var(--text-color);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .navbar {
+      background-color: #000000;
+      border-bottom: 2px solid var(--sky-blue);
+      /* Use the new blue for box-shadow */
+      box-shadow: 0 0 10px rgba(0, 191, 255, 0.4); 
+    }
+    .navbar-brand, .nav-link {
+      color: var(--sky-blue) !important;
+      font-weight: bold;
+      /* Use a subtle blue shadow */
+      text-shadow: 0 0 5px rgba(0, 191, 255, 0.7); 
+    }
+    .nav-link:hover {
+        color: #0099CC !important; /* Darker blue on hover */
+        background-color: rgba(0, 191, 255, 0.1);
+    }
+    
+    /* General Card for Forms (Login, Add) */
+    .card {
+      border-radius: 5px;
+      transition: all 0.2s;
+      background-color: #1a1a1a; /* Darker card background */
+      border: 1px solid var(--sky-blue);
+      /* Use the new blue for box-shadow */
+      box-shadow: 0 0 10px rgba(0, 191, 255, 0.3); 
+      color: var(--text-color);
+    }
+    .card:hover {
+      transform: scale(1.01);
+    }
+    
+    /* Highlight Text */
+    .text-primary {
+        color: var(--sky-blue) !important;
+        /* Use the new blue for text-shadow */
+        text-shadow: 0 0 5px rgba(0, 191, 255, 0.7); 
+    }
+
+    /* Primary Button (Deep Sky Blue) */
+    .btn-primary, .btn-success, .btn-info {
+        background-color: var(--sky-blue) !important;
+        border-color: var(--sky-blue) !important;
+        color: var(--dark-bg) !important;
+        font-weight: bold;
+        /* Use the new blue for box-shadow */
+        box-shadow: 0 0 15px rgba(0, 191, 255, 0.5); 
+    }
+    .btn-primary:hover, .btn-success:hover, .btn-info:hover {
+        background-color: #0099CC !important; /* Darker blue on hover */
+        border-color: #0099CC !important;
+        /* Use the new blue for box-shadow */
+        box-shadow: 0 0 20px var(--sky-blue); 
+    }
+    
+    /* Dark Button (Contrast) */
+    .btn-dark {
+        background-color: #333333 !important;
+        border-color: #555555 !important;
+        color: var(--text-color) !important;
+        font-weight: bold;
+    }
+
+    /* Form control styling for dark theme (Focus state) */
+    .form-control:focus, .form-select:focus {
+        background-color: rgba(0, 191, 255, 0.1) !important;
+        box-shadow: 0 0 0 0.25rem rgba(0, 191, 255, 0.4) !important;
+        border-color: var(--sky-blue) !important;
+    }
+
+
+    /* --- UNIQUE DATA GRID STYLE --- */
+    #data-grid {
+        border: 2px solid var(--sky-blue);
+        background-color: rgba(0, 0, 0, 0.5);
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 1fr 1fr;
+        gap: 0;
+        min-height: 400px;
+    }
+    .data-grid-item {
+        /* Update border color to new blue */
+        border: 1px solid rgba(0, 191, 255, 0.3); 
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 2rem;
+        transition: background-color 0.3s;
+    }
+    .data-grid-item:hover {
+        /* Update hover background to new blue */
+        background-color: rgba(0, 191, 255, 0.05); 
+    }
+    .data-grid-item h4 {
+        color: var(--sky-blue);
+        letter-spacing: 2px;
+        font-size: 1.2rem;
+        margin-bottom: 0.5rem;
+    }
+    .data-grid-item h2 {
+        font-size: 5rem;
+        font-weight: bold;
+        color: var(--text-color);
+        /* Update text-shadow to new blue */
+        text-shadow: 0 0 10px rgba(0, 191, 255, 0.5); 
+    }
+    /* ------------------------------ */
+
+
+    footer {
+      background-color: #000000;
+      color: var(--sky-blue);
+      text-align: center;
+      padding: 15px;
+      border-top: 2px solid var(--sky-blue);
+      margin-top: auto;
+      text-shadow: 0 0 5px rgba(0, 191, 255, 0.5);
+    }
+  </style>
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+<nav class="navbar navbar-expand-lg navbar-dark px-3">
+  <a class="navbar-brand fw-bold" href="{{ url_for('index') }}">:: 🏋🏽GOGYM SYSTEM::</a>
+  <div class="collapse navbar-collapse">
+    <ul class="navbar-nav ms-auto">
+      <li class="nav-item"><a class="nav-link" href="{{ url_for('index') }}">HOME</a></li>
+   
+      <li class="nav-item"><a class="nav-link" href="{{ url_for('logout') }}">LOGOUT</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="container mt-4 flex-grow-1">
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for category, message in messages %}
+        <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+          {{ message }}
+          <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</div>
+
+<footer>
+  <p>SYSTEM ACCESS GRANTED | ENDURANCE PROTOCOL ACTIVE | © 2025</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

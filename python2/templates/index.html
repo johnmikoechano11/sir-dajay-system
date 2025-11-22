@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+
+<div class="container mt-5">
+
+<h2 class="mb-5 fw-bold text-center text-primary">> [ 🏋🏽GOGYM MEMBERSHIP MANAGEMENT ] <</h2>
+  
+<div id="data-grid" class="shadow-lg mx-auto" style="max-width: 900px;">
+    
+    <div class="data-grid-item">
+        <h4>TOTAL REGISTERED USERS</h4>
+        <h2>{{ total_members }}</h2>
+    </div>
+
+    <div class="data-grid-item">
+        <h4>MALE UNITS</h4>
+        <h2>{{ total_male }}</h2>
+    </div>
+
+    <div class="data-grid-item">
+        <h4>FEMALE UNITS</h4>
+        <h2>{{ total_female }}</h2>
+    </div>
+
+    <div class="data-grid-item">
+        <h4>EXPIRED MEMBERSHIP</h4>
+        <h2>{{ total_expired }}</h2>
+    </div>  
+</div>
+
+<div class="text-center mt-5">
+    <a href="{{ url_for('members') }}" class="btn btn-lg btn-primary me-3 px-5 py-3">
+      <i class="fa fa-users me-2"></i> DISPLAY MEMBER DATA
+    </a>
+    <a href="{{ url_for('add') }}" class="btn btn-lg btn-primary me-3 px-5 py-3">
+      <i class="fa fa-user-plus me-2"></i> ADD NEW MEMBERS
+    </a>
+</div>
+</div>
+
+{% endblock %}

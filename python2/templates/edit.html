@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card p-4 shadow-lg">
+  <h2 class="text-center mb-4">Edit Member</h2>
+  <form method="POST">
+    <div class="mb-3">
+      <label for="name" class="form-label">Name</label>
+      <input type="text" class="form-control" name="name" value="{{ member[1] }}" required>
+    </div>
+    <div class="mb-3">
+      <label for="membership" class="form-label">Membership Type</label>
+      <select name="membership" class="form-select" required>
+        <option {{ 'selected' if member[2] == 'Basic' }}>Basic</option>
+        <option {{ 'selected' if member[2] == 'Premium' }}>Premium</option>
+        <option {{ 'selected' if member[2] == 'VIP' }}>VIP</option>
+      </select>
+    </div>
+    <button type="submit" class="btn btn-custom w-100">Update Member</button>
+  </form>
+</div>
+{% endblock %}
